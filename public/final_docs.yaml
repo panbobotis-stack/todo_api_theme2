@@ -1,0 +1,86 @@
+  openapi: 3.0.1
+  info:
+    title: Todo API
+    version: v1
+    description: API Documentation for Todo App
+  components:
+    securitySchemes:
+      BearerAuth:
+        type: http
+        scheme: bearer
+  security:
+    - BearerAuth: []
+  paths:
+    /signup:
+      post:
+        summary: Register a new user
+        security: []  
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: Panagiotis
+                  email:
+                    type: string
+                    example: panos@test.com
+                  password:
+                    type: string
+                    example: 123456
+                  password_confirmation:
+                    type: string
+                    example: 123456
+        responses:
+          '201':
+            description: User created successfully
+          '422':
+            description: Validation error
+
+    /auth/login:
+      post:
+        summary: Login to get Token
+        security: []
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  email:
+                    type: string
+                    example: panos@test.com
+                  password:
+                    type: string
+                    example: 123456
+        responses:
+          '200':
+            description: Returns Auth Token
+          '401':
+            description: Invalid credentials
+
+    /todos:
+      get:
+        summary: Get all todos
+        responses:
+          '200':
+            description: List of todos
+      post:
+        summary: Create a todo
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  title:
+                    type: string
+                    example: Buy milk
+        responses:
+          '201':
+            description: Todo created

@@ -1,0 +1,243 @@
+openapi: 3.0.1
+info:
+  title: Todo API
+  version: v1
+  description: API Documentation for Todo App
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - BearerAuth: []
+paths:
+  /signup:
+    post:
+      summary: Register a new user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Panagiotis
+                email:
+                  type: string
+                  example: panos@test.com
+                password:
+                  type: string
+                  example: 123456
+                password_confirmation:
+                  type: string
+                  example: 123456
+      responses:
+        '201':
+          description: User created successfully
+        '422':
+          description: Validation error
+
+  /auth/login:
+    post:
+      summary: Login to get Token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: panos@test.com
+                password:
+                  type: string
+                  example: 123456
+      responses:
+        '200':
+          description: Returns Auth Token
+        '401':
+          description: Invalid credentials
+
+  /auth/logout:
+    get:
+      summary: Logout user
+      security: []
+      responses:
+        '200':
+          description: Logged out successfully
+
+  /todos:
+    get:
+      summary: Get all todos
+      responses:
+        '200':
+          description: List of todos
+    post:
+      summary: Create a todo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Buy milk
+      responses:
+        '201':
+          description: Todo created
+
+  /todos/{id}:
+    get:
+      summary: Get a specific todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Todo details
+        '404':
+          description: Todo not found
+    put:
+      summary: Update a todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Updated Title
+      responses:
+        '204':
+          description: Todo updated successfully
+    delete:
+      summary: Delete a todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Todo deleted successfully
+
+  /todos/{id}/items:
+    get:
+      summary: Get items for a todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of items
+    post:
+      summary: Create an item inside a todo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Wash dishes
+                done:
+                  type: boolean
+                  example: false
+      responses:
+        '201':
+          description: Item created
+
+  /todos/{todo_id}/items/{id}:
+    get:
+      summary: Get a specific item
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Item details
+        '404':
+          description: Item not found
+    put:
+      summary: Update an item
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Updated Item Name
+                done:
+                  type: boolean
+                  example: true
+      responses:
+        '204':
+          description: Item updated successfully
+    delete:
+      summary: Delete an item
+      parameters:
+        - name: todo_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Item deleted successfully
