@@ -9,7 +9,7 @@ gem "puma", ">= 5.0"
 gem "bootsnap", require: false
 
 # --- Τα δικά μας GEMS ---
-gem 'bcrypt', '~> 3.1.7'      # Για κωδικούς
+gem 'bcrypt', '~> 3.1.22'     # Για κωδικούς
 gem 'jwt'                     # Για Login
 gem 'rack-cors'               # Για να μιλάνε άλλα apps μαζί μας
 
