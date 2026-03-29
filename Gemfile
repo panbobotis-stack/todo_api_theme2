@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "3.2.3" # Ή όποια έκδοση έχεις
 
-gem "rails", "~> 7.1" # Ή όποια έκδοση έχεις
+gem "rails", "~> 8.1" # Ή όποια έκδοση έχεις
 gem "sqlite3"
 gem "puma", ">= 5.0"
 gem "bootsnap", require: false
